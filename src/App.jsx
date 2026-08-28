@@ -1,6 +1,7 @@
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { Toaster } from "react-hot-toast";
 import { lazy, Suspense } from "react";
+import { Analytics } from "@vercel/analytics/react";
 import { AuthProvider, useAuth } from "./hooks/useAuth";
 import ProtectedRoute from "./components/ProtectedRoute";
 import DashboardLayout from "./layouts/DashboardLayout";
@@ -59,6 +60,7 @@ function App() {
             style: { borderRadius: "10px", background: "#333", color: "#fff" },
           }}
         />
+        <Analytics />
         <Routes>
           {/* Public routes */}
           <Route
